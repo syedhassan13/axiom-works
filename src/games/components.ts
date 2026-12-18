@@ -1,0 +1,30 @@
+import type { ComponentType } from 'react';
+
+/** Lazy loaders: each game's code is only fetched when the mission opens (keeps the shell light). */
+export const SCENE_LOADERS: Record<string, () => Promise<Record<string, ComponentType>>> = {
+  'precision-lab': () => import('./precision/PrecisionLab').then((m) => m.PrecisionScenes),
+  'vehicle-lab': () => import('./vehicle/VehicleLab').then((m) => m.VehicleScenes),
+  'energy-works': () => import('./physics/PhysicsGamesA').then((m) => ({ loop: m.LoopMission, slide: m.SlideMission })),
+  'harbour': () => import('./physics/PhysicsGamesA').then((m) => ({ barge: m.ShipMission })),
+  'signal-station': () => import('./physics/PhysicsGamesA').then((m) => ({ intensity: m.IntensityMission, doppler: m.DopplerMission })),
+  'ion-lab': () => import('./physics/PhysicsGamesA').then((m) => ({ coulomb: m.CoulombMission, deflect: m.DeflectMission })),
+  'circuit-bench': () => import('./physics/PhysicsGamesB').then((m) => ({ bulbs: m.BulbMission, bridge: m.BridgeMission })),
+  'mass-spec': () => import('./physics/PhysicsGamesB').then((m) => ({ ions: m.MassSpecMission })),
+  'orbit-control': () => import('./physics/PhysicsGamesB').then((m) => ({ orbits: m.OrbitMission })),
+  'crane-yard': () => import('./physics/PhysicsGamesB').then((m) => ({ cable: m.CableMission })),
+  'calorimetry': () => import('./physics/PhysicsGamesB').then((m) => ({ mix: m.CalorimeterMission })),
+  'starship': () => import('./physics/PhysicsGamesB').then((m) => ({ trip: m.RelativityMission, bay: m.BayMission })),
+  'particle-lab': () => import('./physics/PhysicsGamesB').then((m) => ({ quarks: m.QuarkMission })),
+  'argand-harbour': () => import('./maths/MathGames').then((m) => ({ navigate: m.ArgandMission })),
+  'matrix-studio': () => import('./maths/MathGames').then((m) => ({ transform: m.MatrixMission })),
+  'drone-depot': () => import('./maths/MathGames').then((m) => ({ dispatch: m.DroneMission })),
+  'sequence-yard': () => import('./maths/MathGames').then((m) => ({ tower: m.SeqMission })),
+  'arch-workshop': () => import('./maths/MathGames').then((m) => ({ arch: m.ArchMission })),
+  'code-vault': () => import('./maths/MathGames').then((m) => ({ counting: m.VaultMission })),
+  'pascal-tunnels': () => import('./maths/MathGames').then((m) => ({ pascal: m.PascalMission })),
+  'radian-works': () => import('./maths/MathGames').then((m) => ({ sector: m.RadianMission })),
+  'wave-works': () => import('./maths/MathGames').then((m) => ({ wave: m.WaveMission })),
+  'robot-academy': () => import('./cs/CsMissions').then((m) => ({ basics: m.RobotBasics, sensors: m.RobotSensors })),
+  'logic-foundry': () => import('./cs/CsGames').then((m) => ({ gates: m.LogicMission, bits: m.BitsMission })),
+  'algo-factory': () => import('./cs/AlgoFactory').then((m) => ({ sort: m.SortMission, search: m.SearchMission })),
+};
