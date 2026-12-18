@@ -1,0 +1,47 @@
+import { defineChapter, mcq, tf, num, match, steps, step, multi, gen, fx, sort, fill } from '../helpers';
+const G = 9.8; const dr = (d: number) => (d * Math.PI) / 180;
+
+export default defineChapter({
+  id: 'phy-05', subject: 'physics', num: 5, title: 'Work and Kinetic Energy', icon: '⚙️',
+  blurb: 'Work, conservative fields, kinetic energy and the work–energy principle.',
+  boss: { name: 'Friction Golem', emoji: '🪨', taunt: 'I turn your hard work into heat!' },
+  topics: [{ id: 't1', title: '5.1 Work', ref: 'Unit 5 §5.1' }, { id: 't2', title: '5.2 Conservative & non-conservative fields', ref: 'Unit 5 §5.2' }, { id: 't3', title: '5.3 Kinetic energy', ref: 'Unit 5 §5.3' }, { id: 't4', title: '5.4 Work–energy principle', ref: 'Unit 5 §5.4' }],
+  concepts: [
+    { id: 'c-work', topic: 't1', title: 'Work done by a force', sim: 'energy-ramp', body: '$W=\\vec F\\cdot\\vec d=Fd\\cos\\theta$ (joule). Only the component of force **along the displacement** does work.\n\n- $\\theta=0^\\circ$: $W=Fd$ (maximum, positive)\n- $\\theta=90^\\circ$: $W=0$ (e.g. centripetal force; a waiter carrying a tray horizontally)\n- $\\theta=180^\\circ$: $W=-Fd$ (friction, braking)\n\nFor a **variable force** the work is the **area under the force–displacement graph**.', formulas: ['f-W'], mistakes: ['Force with no displacement does no work (pushing a wall).', 'Work is a scalar but can be negative.'] },
+    { id: 'c-cons', topic: 't2', title: 'Conservative and non-conservative forces', body: 'A force is **conservative** if the work it does between two points is **independent of the path** and the work over a **closed loop is zero** (gravity, electrostatic, ideal spring). A **non-conservative** force (friction, air drag) does path-dependent work and dissipates mechanical energy as heat. For a conservative field we can define potential energy; mechanical energy $KE+PE$ stays constant.', mistakes: ['Work done by friction around a closed loop is NOT zero.'] },
+    { id: 'c-ke', topic: 't3', title: 'Kinetic energy', body: '$KE=\\tfrac12mv^2$ (joule), derived from $v^2=u^2+2as$ and $W=Fs$. KE is a scalar, never negative, and depends on the **square** of speed: doubling speed quadruples KE. Kinetic energy and momentum are related by $KE=\\dfrac{p^2}{2m}$.', formulas: ['f-ke'], mistakes: ['Kinetic energy cannot be negative, but a change in KE ($\\Delta KE$) can.'] },
+    { id: 'c-wep', topic: 't4', title: 'Work–energy principle', body: 'The **net** work done on an object equals its change in kinetic energy: $W_{net}=\\Delta KE=\\tfrac12mv_f^2-\\tfrac12mv_i^2$. Positive net work speeds a body up; negative net work slows it. Includes work by friction.', formulas: ['f-wep'], mistakes: ['Use the **net** work (sum of all forces\' work), including friction.'] },
+    { id: 'c-pow', topic: 't4', title: 'Power', body: 'Power is the rate of doing work: $P=W/t=\\vec F\\cdot\\vec v$ (watt, W = J/s). 1 horsepower ≈ 746 W; 1 kWh = $3.6\\times10^6$ J.', formulas: ['f-P'], mistakes: ['kWh is a unit of energy, not power.'] },
+  ],
+  formulas: [{ id: 'f-W', name: 'Work', tex: 'W=Fd\\cos\\theta' }, { id: 'f-ke', name: 'Kinetic energy', tex: 'KE=\\tfrac12mv^2=\\frac{p^2}{2m}' }, { id: 'f-wep', name: 'Work–energy theorem', tex: 'W_{net}=\\Delta KE' }, { id: 'f-P', name: 'Power', tex: 'P=\\frac{W}{t}=Fv' }],
+  sims: ['energy-ramp'], games: [],
+  past: 'Typical: differentiate conservative and non-conservative forces with examples; derive KE = ½mv²; work–energy theorem numericals.',
+  questions: [
+    num('c-work', 1, 'A 50 N force pulls a box 4 m along the force. Find the work done.', 200, 'J', '$W=Fd=200$ J.'),
+    num('c-work', 2, 'A 100 N force at $60^\\circ$ to the horizontal drags a sled 10 m. Find the work.', 100 * 10 * Math.cos(dr(60)), 'J', '$W=Fd\\cos60^\\circ=500$ J.'),
+    mcq('c-work', 2, 'The work done by the centripetal force on a body in uniform circular motion is:', ['positive', 'negative', 'zero', 'infinite'], 2, 'Force ⟂ displacement, so $\\cos90^\\circ=0$.', { ref: 'Review 5.5' }),
+    mcq('c-work', 2, 'The area under a force–displacement graph gives:', ['power', 'work', 'impulse', 'momentum'], 1, '$W=\\int F\\,dx$.'),
+    mcq('c-work', 3, 'A person holds a 10 kg bag stationary for 1 minute. The work done on the bag is:', ['600 J', 'zero', '98 J', 'negative'], 1, 'No displacement, no work.', { mis: 'Feeling tired is biochemical; the physical work on the bag is zero.' }),
+    sort('c-cons', 2, 'Sort these forces.', ['Conservative', 'Non-conservative'], [['gravity', 0], ['friction', 1], ['electrostatic force', 0], ['air resistance', 1], ['ideal spring force', 0], ['viscous drag', 1]], 'Conservative forces store energy as potential energy; non-conservative ones dissipate it.'),
+    tf('c-cons', 2, 'The work done by a conservative force over a closed path is zero.', true, 'That is the defining property.'),
+    mcq('c-cons', 3, 'The work done by gravity in lifting a body from A to B depends on:', ['the path taken', 'only the vertical height difference', 'the speed of lifting', 'the time taken'], 1, 'Gravity is conservative: path independent.'),
+    num('c-ke', 1, 'Find the kinetic energy of a 2 kg ball moving at 5 m/s.', 25, 'J', '$\\tfrac12(2)(25)=25$ J.'),
+    mcq('c-ke', 2, 'If the speed of a body is tripled, its kinetic energy becomes:', ['3×', '6×', '9×', '27×'], 2, '$KE\\propto v^2$.'),
+    tf('c-ke', 1, 'Kinetic energy can be negative.', false, '$\\tfrac12mv^2\\ge0$ always.'),
+    num('c-wep', 2, 'A 1000 kg car speeds up from 10 m/s to 20 m/s. How much net work is done?', 0.5 * 1000 * (400 - 100), 'J', '$\\Delta KE=\\tfrac12(1000)(400-100)=1.5\\times10^5$ J.'),
+    steps('c-wep', 3, 'A 5 kg block moving at 8 m/s slides to rest on a rough floor. Find the friction force if it stops in 4 m.', [step.num('Initial KE', 'Compute $\\tfrac12mv^2$', 160, 'J', '$0.5\\times5\\times64=160$.'), step.num('Work by friction', '$W_f=\\Delta KE$ (final KE = 0). Give $W_f$.', -160, 'J', 'Friction removes 160 J.'), step.num('Force', '$|W_f|=f\\cdot d$. Find $f$.', 40, 'N', '$160/4=40$ N.')], 'Friction does negative work equal to the lost KE.'),
+    num('c-wep', 3, 'A 0.02 kg bullet at 300 m/s enters a wooden block and stops after 0.1 m. Find the average stopping force.', (0.5 * 0.02 * 90000) / 0.1, 'N', '$F=\\Delta KE/d=900/0.1=9000$ N.'),
+    num('c-pow', 2, 'A motor lifts a 100 kg load 15 m in 30 s. Find its power (g = 9.8).', (100 * 9.8 * 15) / 30, 'W', '$P=mgh/t=490$ W.'),
+    num('c-pow', 2, 'A car at constant 20 m/s feels a 500 N resistive force. Power needed?', 10000, 'W', '$P=Fv=10\\,000$ W = 10 kW.'),
+    fill('c-pow', 1, '1 watt = 1 ___ per second.', ['joule'], 'Power is energy per unit time.', { bank: ['joule', 'newton', 'pascal'] }),
+    match('c-work', 1, 'Match quantity with SI unit.', [['Work', 'joule'], ['Power', 'watt'], ['Force', 'newton'], ['Pressure', 'pascal']], 'Work and energy share a unit.'),
+    multi('c-wep', 3, 'The work–energy theorem tells us that:', ['net work = change in KE', 'positive net work increases speed', 'work by friction can be ignored', 'it applies to all forces including non-conservative ones'], [0, 1, 3], 'Friction must be included in the net work.'),
+  ],
+  generators: [
+    gen('c-work', 2, (r) => { const F = r.int(10, 200), d = r.int(2, 30), t = r.pick([0, 30, 37, 45, 60]); const W = F * d * Math.cos(dr(t)); return num('c-work', 2, `A force of ${F} N acts at ${t}° to the direction of motion while an object moves ${d} m. Find the work done.`, W, 'J', `W = Fd cosθ = ${F}×${d}×cos${t}° = ${fx(W)} J.`, { hints: ['W = F d cosθ'] }); }),
+    gen('c-ke', 1, (r) => { const m = r.int(1, 20), v = r.int(2, 25); return num('c-ke', 1, `Find the kinetic energy of a ${m} kg body moving at ${v} m/s.`, 0.5 * m * v * v, 'J', `KE = ½mv² = ½×${m}×${v}² = ${0.5 * m * v * v} J.`); }),
+    gen('c-wep', 3, (r) => { const m = r.int(2, 20), u = r.int(2, 10), v = u + r.int(2, 12); const W = 0.5 * m * (v * v - u * u); return num('c-wep', 3, `How much net work must be done to change the speed of a ${m} kg object from ${u} m/s to ${v} m/s?`, W, 'J', `W = ½m(v²−u²) = ${fx(W)} J.`); }),
+    gen('c-wep', 3, (r) => { const m = r.int(1, 10), v = r.int(5, 30), d = r.int(2, 20); const f = (0.5 * m * v * v) / d; return num('c-wep', 3, `A ${m} kg block sliding at ${v} m/s is brought to rest by friction in ${d} m. Find the friction force.`, f, 'N', `f = KE/d = ${fx(0.5 * m * v * v)}/${d} = ${fx(f)} N.`); }),
+    gen('c-pow', 2, (r) => { const m = r.int(20, 200), h = r.int(2, 30), t = r.int(5, 40); const P = (m * G * h) / t; return num('c-pow', 2, `A crane lifts ${m} kg through ${h} m in ${t} s (g = 9.8 m/s²). Find the power.`, P, 'W', `P = mgh/t = ${fx(P)} W.`); }),
+  ],
+});
