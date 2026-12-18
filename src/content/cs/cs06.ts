@@ -1,0 +1,61 @@
+import { defineChapter, mcq, tf, num, fill, steps, step, multi, gen, fx, order, match, sort, predict } from '../helpers';
+
+export default defineChapter({
+  id: 'cs-06', subject: 'cs', num: 6, title: 'Impacts of Computing', icon: '⚖️',
+  blurb: 'Information sources, bias, reliability, safe use, data searches and the social impact of connectivity.',
+  boss: { name: 'The Misinformation Hydra', emoji: '🐍', taunt: 'Cut one false story and two more spread!' },
+  topics: [
+    { id: 't1', title: '6.1 Information & sources', ref: 'Unit 6 §6.1–6.3' },
+    { id: 't2', title: '6.2 Bias & reliability', ref: 'Unit 6 §6.4–6.6' },
+    { id: 't3', title: '6.3 Searching & verifying', ref: 'Unit 6 §6.7–6.8' },
+    { id: 't4', title: '6.4 Social & environmental impact', ref: 'Unit 6 §6.9–6.15' },
+  ],
+  concepts: [
+    { id: 'c-info', topic: 't1', title: 'Data, information and sources', sim: 'source-sorter',
+      body: '**Data** are raw facts; **information** is data given meaning. **Primary sources** are first-hand (interviews, experiments, original documents). **Secondary sources** interpret primary ones (textbooks, encyclopedias, news analysis). **Safe use**: protect personal data, respect copyright, cite sources and use trusted sites (HTTPS, known authors).' },
+    { id: 'c-bias', topic: 't2', title: 'Bias in data', sim: 'source-sorter',
+      body: '**Bias** is a systematic tilt in data or its presentation. Types: **sampling bias** (unrepresentative sample), **selection/confirmation bias** (favouring data that supports a belief), **algorithmic bias** (learned from skewed data) and **reporting bias**. Reduce bias with random samples, diverse data and peer checking.' },
+    { id: 'c-rel', topic: 't2', title: 'Judging reliability (CRAAP-style)', sim: 'source-sorter',
+      body: 'Check **Currency** (recent?), **Relevance**, **Authority** (who wrote it? qualifications), **Accuracy** (evidence, citations, other sources agree) and **Purpose** (inform, sell, persuade?). Unreliable signs: no author, sensational headline, no sources, many ads, emotional language, anonymous social posts.' },
+    { id: 'c-search', topic: 't3', title: 'Effective searching and verification', sim: 'source-sorter',
+      body: 'Use **specific keywords**, quotation marks for exact phrases, `AND/OR/NOT`, and site filters. **Verify** by cross-checking at least two independent reliable sources, reverse-image search, and checking the date. A search engine **ranks** pages — a high rank is not proof of truth.' },
+    { id: 'c-impact', topic: 't4', title: 'Connectivity: culture, people and environment', sim: 'source-sorter',
+      body: 'Increased connectivity spreads culture and opportunities but can erode local traditions. Effects on people: remote work/learning, social ties, but also cyberbullying, screen addiction and loss of privacy. **Environmental**: e-waste, data-centre energy use, but also smart grids and less travel. **Assistive devices** (screen readers, hearing aids, voice control) help people with disabilities. The **digital divide** is the gap between those with and without access to technology.' },
+  ],
+  formulas: [],
+  sims: ['source-sorter'], games: [],
+  past: 'FBISE emphasis: primary vs secondary sources, identify bias, criteria for reliable information, effects of connectivity, assistive technology, digital divide, e-waste.',
+  questions: [
+    fill('c-info', 1, 'Raw facts and figures are called ___.', [['data']], 'Processed data becomes information.'),
+    sort('c-info', 2, 'Primary or secondary source?', ['Primary', 'Secondary'], [['A diary written by a witness', 0], ['A textbook chapter on history', 1], ['Your own survey results', 0], ['A news article summarising a study', 1], ['An interview you conducted', 0]], 'First-hand = primary.'),
+    multi('c-info', 3, 'Which are safe information practices?', ['Cite your sources', 'Share your password with classmates', 'Use sites with HTTPS and known authors', 'Respect copyright'], [0, 2, 3], 'Never share passwords.'),
+    mcq('c-bias', 1, 'A survey of only your friends about the school cafeteria suffers from:', ['sampling bias', 'low resolution', 'a virus', 'overfitting'], 0, 'The sample is not representative.'),
+    match('c-bias', 2, 'Match the bias type.', [['Sampling bias', 'unrepresentative sample'], ['Confirmation bias', 'favouring evidence that fits your belief'], ['Algorithmic bias', 'skewed training data'], ['Reporting bias', 'only some results are published']], 'Four common biases.'),
+    tf('c-bias', 2, 'A computer program cannot be biased because computers are objective.', false, 'It inherits bias from its data and designers.'),
+    steps('c-bias', 3, 'A poll asks 200 people at a cricket stadium "Is cricket the best sport?" and 180 say yes. Evaluate.', [
+      step.num('Percentage', 'What percentage said yes?', 90, '%', '180/200 = 90%.'),
+      step.choice('Reliability', 'Can we say 90% of the whole country prefer cricket?', ['yes', 'no — the sample is biased', 'yes — it is large'], 1, 'Stadium visitors already like cricket.'),
+    ], 'Sample size does not fix a biased sample.'),
+    mcq('c-rel', 1, 'Which source is most likely reliable for a health fact?', ['anonymous forum post', 'WHO website', 'an advert', 'a meme'], 1, 'Authoritative organisation.'),
+    sort('c-rel', 2, 'Reliable or unreliable sign?', ['Reliable sign', 'Unreliable sign'], [['Named expert author with citations', 0], ['Sensational ALL-CAPS headline', 1], ['Recent date and links to studies', 0], ['No author or sources', 1], ['Many pop-up adverts', 1]], 'Authority, evidence and purpose.'),
+    multi('c-rel', 3, 'Which questions help judge a website?', ['Who wrote it?', 'When was it published?', 'Is it cited by other sources?', 'Does it have flashy colours?'], [0, 1, 2], 'Design is not evidence.'),
+    order('c-search', 2, 'Order a good verification process.', ['Read the claim carefully', 'Search with specific keywords', 'Cross-check with two independent reliable sources', 'Decide whether to trust or share'], 'Verify before sharing.'),
+    mcq('c-search', 2, 'Putting words in "quotation marks" in a search finds:', ['pages with the exact phrase', 'images only', 'ads only', 'any one word'], 0, 'Exact-match search.'),
+    tf('c-search', 2, 'A page at the top of the search results is guaranteed to be true.', false, 'Ranking reflects relevance/popularity, not truth.'),
+    mcq('c-impact', 1, 'The gap between people with and without access to technology is the:', ['digital divide', 'firewall', 'bandwidth', 'cache'], 0, 'Digital divide.'),
+    match('c-impact', 2, 'Match the assistive device to the need.', [['Screen reader', 'blind or low vision'], ['Hearing aid', 'hearing loss'], ['Voice control', 'limited mobility'], ['Captions', 'deaf users watching video']], 'Assistive technology.'),
+    sort('c-impact', 2, 'Positive or negative effect of connectivity?', ['Positive', 'Negative'], [['Remote learning for rural students', 0], ['Cyberbullying', 1], ['Telemedicine', 0], ['E-waste from discarded phones', 1], ['Smart grids saving energy', 0]], 'Connectivity has both.'),
+    multi('c-impact', 3, 'Which actions reduce the environmental impact of computing?', ['Recycling e-waste', 'Using energy-efficient data centres', 'Replacing phones every month', 'Repairing devices'], [0, 1, 3], 'Reduce, reuse, recycle.'),
+    num('c-impact', 3, 'A country has 40 million people and 60% have internet access. How many (in millions) are offline?', 16, 'million', '40% of 40 million = 16 million — the digital divide.'),
+    predict('c-search', 3, 'This program counts how many words in a list contain "ai". What does it print?', 'words = ["rain", "sun", "main", "tree", "fail"]\nc = 0\nfor w in words:\n    if "ai" in w:\n        c = c + 1\nprint(c)', '3', 'rain, main and fail contain "ai".'),
+    tf('c-impact', 2, 'Increased connectivity has only positive effects on culture.', false, 'It can also erode local languages and traditions.'),
+  ],
+  generators: [
+    gen('c-bias', 2, (r) => { const n = r.pick([100, 200, 250, 400, 500]), p = r.pick([40, 60, 70, 80, 90]); return num('c-bias', 2, `${p}% of ${n} people surveyed said "yes". How many said yes?`, (n * p) / 100, undefined, `${p}% of ${n} = ${(n * p) / 100}.`); }),
+    gen('c-impact', 2, (r) => { const pop = r.pick([20, 40, 50, 80, 100, 200]), pc = r.pick([20, 30, 40, 55, 60, 75]); return num('c-impact', 2, `A region has ${pop} million people and ${pc}% have internet access. How many million are offline?`, (pop * (100 - pc)) / 100, 'million', `${100 - pc}% of ${pop} = ${fx((pop * (100 - pc)) / 100)} million.`); }),
+    gen('c-search', 3, (r) => { const all = ['rain', 'sun', 'main', 'tree', 'fail', 'pain', 'moon', 'bird', 'snail', 'cat']; const ws = r.shuffle(all).slice(0, 5); const c = ws.filter((w) => w.includes('ai')).length;
+      return predict('c-search', 3, 'What does this program print?', `words = [${ws.map((w) => `"${w}"`).join(', ')}]\nc = 0\nfor w in words:\n    if "ai" in w:\n        c = c + 1\nprint(c)`, String(c), `Words containing "ai": ${c}.`); }),
+    gen('c-rel', 2, (r) => { const total = r.int(5, 10), good = r.int(1, total); return num('c-rel', 2, `You check ${total} features of a website for reliability and ${good} are positive. What percentage are positive (1 d.p.)?`, (good / total) * 100, '%', `${good}/${total} × 100 = ${fx((good / total) * 100, 1)}%.`, { abs: 0.1 }); }),
+  ],
+});
+void tf; void mcq;

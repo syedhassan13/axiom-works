@@ -1,0 +1,56 @@
+import { defineChapter, mcq, tf, num, fill, steps, step, multi, gen, fx, order, match, sort, predict } from '../helpers';
+
+export default defineChapter({
+  id: 'cs-08', subject: 'cs', num: 8, title: 'Entrepreneurship in the Digital Age', icon: '🚀',
+  blurb: 'Product development, prototypes, testing and building and launching a minimum viable product.',
+  boss: { name: 'The Venture Dragon', emoji: '🐲', taunt: 'Ship it before the market moves on!' },
+  topics: [
+    { id: 't1', title: '8.1 Product development', ref: 'Unit 8 §8.1' },
+    { id: 't2', title: '8.2 Prototypes', ref: 'Unit 8 §8.2–8.3' },
+    { id: 't3', title: '8.3 Testing & the MVP', ref: 'Unit 8 §8.4–8.5' },
+  ],
+  concepts: [
+    { id: 'c-prod', topic: 't1', title: 'From idea to product', sim: 'proto-lab',
+      body: 'An **entrepreneur** spots a problem and builds a product or service to solve it. Steps: **identify a need → research the market and users → generate ideas → design → build → test → launch → improve**. A **value proposition** says why a customer should choose your product. **Digital products** (apps, websites, e-commerce) have low distribution cost and can scale fast.' },
+    { id: 'c-proto', topic: 't2', title: 'Prototypes', sim: 'proto-lab',
+      body: 'A **prototype** is an early, cheap model used to test ideas before full development. **Low-fidelity** prototypes (paper sketches, wireframes) are quick and cheap; **high-fidelity** prototypes (clickable mock-ups) look and feel like the real product. Prototyping finds problems early, saves money and gathers feedback.' },
+    { id: 'c-test', topic: 't3', title: 'Testing prototypes', sim: 'proto-lab',
+      body: 'Test with **real users**: watch them complete tasks (**usability testing**), collect feedback by surveys and interviews, and record problems. **A/B testing** compares two versions. Then **iterate**: improve the design and test again.' },
+    { id: 'c-mvp', topic: 't3', title: 'Minimum viable product (MVP)', sim: 'proto-lab',
+      body: 'An **MVP** has just enough features to satisfy early customers and provide feedback — no more. Prioritise by **must-have / should-have / nice-to-have**. Launch, measure (users, retention, feedback) and **pivot** or **persevere**. A business model covers customers, revenue streams, costs and marketing.' },
+  ],
+  formulas: [],
+  sims: ['proto-lab'], games: [],
+  past: 'FBISE emphasis: define a prototype and MVP, low vs high fidelity, why test with users, features to include in an MVP, simple profit calculations.',
+  questions: [
+    order('c-prod', 2, 'Order the product development steps.', ['Identify a need', 'Research users and market', 'Design a solution', 'Build and test', 'Launch'], 'The usual flow.'),
+    mcq('c-prod', 1, 'A person who starts a business to solve a problem is an:', ['auditor', 'entrepreneur', 'operator', 'analyst'], 1, 'Entrepreneur.'),
+    fill('c-prod', 2, 'A statement explaining why customers should choose your product is the value ___.', [['proposition']], 'Value proposition.'),
+    tf('c-prod', 2, 'Digital products usually cost almost nothing to copy and distribute.', true, 'That is why they scale quickly.'),
+    mcq('c-proto', 1, 'A prototype is:', ['the final product', 'an early model used for testing ideas', 'a bug', 'a licence'], 1, 'Early model.'),
+    sort('c-proto', 2, 'Low or high fidelity?', ['Low fidelity', 'High fidelity'], [['Paper sketch of app screens', 0], ['Clickable mock-up that looks real', 1], ['Wireframe boxes', 0], ['Interactive demo with real animations', 1]], 'Fidelity = closeness to the finished product.'),
+    multi('c-proto', 3, 'Benefits of prototyping:', ['Find problems early', 'Save development cost', 'Collect user feedback', 'Guarantee success'], [0, 1, 2], 'Nothing guarantees success.'),
+    match('c-test', 2, 'Match the testing term.', [['Usability test', 'watch users do tasks'], ['A/B test', 'compare two versions'], ['Survey', 'collect opinions'], ['Iteration', 'improve and test again']], 'Testing vocabulary.'),
+    order('c-test', 2, 'Order the test-and-improve cycle.', ['Build a prototype', 'Test with users', 'Analyse feedback', 'Improve the design'], 'Iterate.'),
+    tf('c-test', 3, 'You only need to test a product after it has been fully built and launched.', false, 'Test early and often.'),
+    mcq('c-mvp', 1, 'MVP stands for:', ['most valuable player', 'minimum viable product', 'maximum value price', 'main visual page'], 1, 'Minimum viable product.'),
+    sort('c-mvp', 2, 'For a food-delivery app MVP classify each feature.', ['Must-have', 'Nice-to-have'], [['Browse menu', 0], ['Place order and pay', 0], ['Dark mode', 1], ['Loyalty badges', 1], ['Order tracking', 0]], 'MVP = the core promise only.'),
+    steps('c-mvp', 3, 'A tutoring app earns Rs 500 per student per month. Costs are Rs 20,000/month fixed. Find the break-even number of students.', [
+      step.num('Revenue per student', 'Revenue per student?', 500, undefined, 'Rs 500.'),
+      step.num('Break-even', 'Students needed so revenue = costs?', 40, undefined, '20000/500 = 40.'),
+      step.num('Profit at 60', 'Monthly profit with 60 students (Rs)?', 10000, undefined, '30000 − 20000 = 10000.'),
+    ], 'Break-even = fixed cost ÷ revenue per unit.'),
+    predict('c-mvp', 3, 'What does this program print?', 'price = 500\nstudents = 60\ncost = 20000\nprint(price * students - cost)', '10000', '30000 − 20000.'),
+    tf('c-mvp', 2, 'An MVP should include every feature the team can imagine.', false, 'Include only what is needed to learn from early users.'),
+    mcq('c-mvp', 3, 'After launching an MVP, a team finds users ignore the main feature but love a side feature. They should consider a:', ['shutdown only', 'pivot', 'price rise', 'bigger prototype'], 1, 'A pivot changes strategy based on evidence.'),
+    multi('c-mvp', 3, 'Useful MVP metrics are:', ['number of users', 'retention (users who come back)', 'user feedback', 'office colour'], [0, 1, 2], 'Measure what tells you about product-market fit.'),
+    fill('c-test', 2, 'Changing and improving a design after feedback is called ___.', [['iteration', 'iterating']], 'Iteration.'),
+  ],
+  generators: [
+    gen('c-mvp', 2, (r) => { const p = r.pick([200, 300, 400, 500, 800]), f = r.pick([10000, 20000, 30000, 50000]); const be = Math.ceil(f / p); return num('c-mvp', 2, `An app earns Rs ${p} per user per month and has fixed costs of Rs ${f} per month. How many users are needed to break even (round up)?`, be, undefined, `${f}/${p} = ${fx(f / p)} ⇒ ${be} users.`); }),
+    gen('c-mvp', 3, (r) => { const p = r.int(2, 9) * 100, n = r.int(20, 120), c = r.int(5, 40) * 1000; return predict('c-mvp', 3, 'What does this program print (monthly profit)?', `price = ${p}\nusers = ${n}\ncost = ${c}\nprint(price * users - cost)`, String(p * n - c), `${p} × ${n} − ${c}.`); }),
+    gen('c-prod', 2, (r) => { const a = r.int(100, 900), b = r.int(1000, 9000), m = r.int(2, 12); return num('c-prod', 2, `A start-up spends Rs ${b} on design and Rs ${a} per month on hosting. After ${m} months, what is the total spent (Rs)?`, b + a * m, undefined, `${b} + ${a} × ${m} = ${b + a * m}.`); }),
+    gen('c-test', 2, (r) => { const n = r.int(8, 50), good = r.int(1, n); return num('c-test', 2, `In a usability test, ${good} of ${n} users completed the task. What percentage succeeded (1 d.p.)?`, (good / n) * 100, '%', `${good}/${n} × 100 = ${fx((good / n) * 100, 1)}%.`, { abs: 0.1 }); }),
+  ],
+});
+void mcq; void tf;
