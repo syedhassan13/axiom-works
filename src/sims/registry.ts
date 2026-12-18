@@ -1,0 +1,48 @@
+import type { SubjectId } from '@/engine/types';
+export interface SimMeta { title: string; icon: string; blurb: string; subject: SubjectId }
+/** Lightweight metadata (no component imports) so chapter pages stay small. Components live in ./components.tsx */
+export const SIM_TITLES: Record<string, SimMeta> = {
+  // Physics
+  'uncertainty-lab': { title: 'Uncertainty Lab', icon: '🎯', blurb: 'Take repeated readings, find mean deviation, see precision vs accuracy.', subject: 'physics' },
+  'dim-forge': { title: 'Dimension Forge', icon: '🔨', blurb: 'Forge the dimensional formula of a quantity from base dimensions.', subject: 'physics' },
+  'vector-lab': { title: 'Vector Lab', icon: '🧭', blurb: 'Drag vectors, see components, dot & cross product live.', subject: 'physics' },
+  'projectile-lab': { title: 'Projectile Range Lab', icon: '🏹', blurb: 'Predict then launch: range, height, time of flight.', subject: 'physics' },
+  'collision-lab': { title: 'Collision Lab', icon: '🎱', blurb: 'Elastic & inelastic collisions with momentum bookkeeping.', subject: 'physics' },
+  'motion-graph': { title: 'Motion Graph Lab', icon: '📈', blurb: 'Build v–t graphs from acceleration and read the area.', subject: 'physics' },
+  'circular-lab': { title: 'Centripetal Lab', icon: '🎡', blurb: 'Change mass, speed and radius; watch the centripetal force.', subject: 'physics' },
+  'energy-ramp': { title: 'Work–Energy Ramp', icon: '⛷️', blurb: 'Push a block up a ramp with friction; track work and KE.', subject: 'physics' },
+  'fluid-lab': { title: 'Fluid Lab', icon: '🌊', blurb: 'Continuity, Bernoulli and Archimedes in one tank.', subject: 'physics' },
+  'stress-strain-lab': { title: 'Stress–Strain Lab', icon: '🔩', blurb: 'Stretch a wire; find elastic limit, yield and fracture.', subject: 'physics' },
+  'gas-lab': { title: 'Gas Law Lab', icon: '🎈', blurb: 'Piston, pressure, volume, temperature and processes on a P–V graph.', subject: 'physics' },
+  'carnot-lab': { title: 'Heat Engine Lab', icon: '🏭', blurb: 'Carnot efficiency and entropy with adjustable reservoirs.', subject: 'physics' },
+  'wave-lab': { title: 'Wave Lab', icon: '🌀', blurb: 'Superposition, beats, standing waves and pipes.', subject: 'physics' },
+  'field-lab': { title: 'Electric Field Lab', icon: '⚡', blurb: 'Place charges, see field and Coulomb force.', subject: 'physics' },
+  'circuit-lab': { title: 'Circuit Builder', icon: '🔌', blurb: 'Build series/parallel circuits and solve for V, I, R.', subject: 'physics' },
+  'magnet-lab': { title: 'Magnetic Force Lab', icon: '🧲', blurb: 'Charged particle in a field: radius, helix, velocity selector.', subject: 'physics' },
+  'relativity-lab': { title: 'Relativity Lab', icon: '🚀', blurb: 'Time dilation, length contraction and E = mc².', subject: 'physics' },
+  'nuclear-lab': { title: 'Decay Balancer', icon: '☢️', blurb: 'Balance nuclear equations: α, β and conservation laws.', subject: 'physics' },
+  // Math
+  'complex-plane': { title: 'Complex Plane', icon: '🧮', blurb: 'Argand diagram: add, multiply, conjugate, polar form.', subject: 'math' },
+  'matrix-lab': { title: 'Matrix Lab', icon: '🔢', blurb: 'Matrix operations, determinants, inverse and row-reduction steps.', subject: 'math' },
+  'sequence-lab': { title: 'Sequence Lab', icon: '🪜', blurb: 'AP, GP and HP terms, sums and infinite series.', subject: 'math' },
+  'poly-lab': { title: 'Polynomial Division Lab', icon: '➗', blurb: 'Synthetic division, remainder and factor theorems.', subject: 'math' },
+  'counting-lab': { title: 'Counting Lab', icon: '🎰', blurb: 'Permutations and combinations by arranging slots.', subject: 'math' },
+  'pascal-lab': { title: 'Pascal & Binomial Lab', icon: '🔺', blurb: 'Pascal’s triangle, binomial expansion and induction dominoes.', subject: 'math' },
+  'trig-lab': { title: 'Unit Circle & Identities', icon: '⭕', blurb: 'Allied angles, compound angle and identity checker.', subject: 'math' },
+  'trig-graph': { title: 'Trig Graph Plotter', icon: '〰️', blurb: 'a·sin(bx+c)+d: amplitude, period, shifts.', subject: 'math' },
+  'graph-plotter': { title: 'Function Plotter', icon: '📉', blurb: 'Plot any expression and explore.', subject: 'math' },
+  // CS
+  'logic-lab': { title: 'Logic Gate Lab', icon: '🔀', blurb: 'Build circuits from gates; auto truth tables and K-maps.', subject: 'cs' },
+  'number-lab': { title: 'Number Systems Lab', icon: '🔟', blurb: 'Convert binary/octal/decimal/hex and two’s complement.', subject: 'cs' },
+  'topology-lab': { title: 'Network Topology Lab', icon: '🕸️', blurb: 'Compare topologies and break links to test reliability.', subject: 'cs' },
+  'cipher-lab': { title: 'Cipher Lab', icon: '🔐', blurb: 'Caesar cipher, symmetric vs asymmetric keys.', subject: 'cs' },
+  'sort-viz': { title: 'Sorting Visualizer', icon: '📊', blurb: 'Watch bubble, selection and insertion sort step by step.', subject: 'cs' },
+  'search-viz': { title: 'Search Visualizer', icon: '🔍', blurb: 'Linear vs binary search with comparison counts.', subject: 'cs' },
+  'code-lab': { title: 'Python Code Lab', icon: '🐍', blurb: 'Write and run Python safely, with tests.', subject: 'cs' },
+  'turtle-lab': { title: 'Turtle Studio', icon: '🐢', blurb: 'Draw with Python turtle graphics.', subject: 'cs' },
+  'stats-lab': { title: 'Data Lab', icon: '📊', blurb: 'Summary statistics, charts and correlation.', subject: 'cs' },
+  'blockchain-lab': { title: 'Mini Blockchain', icon: '⛓️', blurb: 'Mine blocks and watch tampering break the chain.', subject: 'cs' },
+  'source-sorter': { title: 'Source Detective', icon: '🕵️', blurb: 'Judge sources for reliability and bias.', subject: 'cs' },
+  'survey-lab': { title: 'Chart Chooser', icon: '📋', blurb: 'Pick the right data collection method and chart.', subject: 'cs' },
+  'proto-lab': { title: 'MVP Planner', icon: '🧩', blurb: 'Prioritise features for a minimum viable product.', subject: 'cs' },
+};
