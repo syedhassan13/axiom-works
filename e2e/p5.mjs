@@ -1,0 +1,18 @@
+import { start, shot, BASE } from './lib.mjs';
+const { b, p, errs } = await start(1366, 820);
+const msg = async () => (await p.getByTestId('mentor-msg').innerText()).replace(/\n/g, ' ');
+await p.goto(BASE + '/game/?g=precision-lab&m=pendulum', { waitUntil: 'networkidle' }); await p.getByTestId('start-mission').click();
+const T = Number(await p.getByTestId('pendulum').getAttribute('data-period'));
+await p.getByRole('button', { name: '4×' }).click();
+const run = async (n) => { await p.getByTestId('sw-button').click(); await p.waitForTimeout((n * T * 1000) / 4); await p.getByTestId('sw-button').click(); await p.getByTestId('log-run').click().catch(() => {}); };
+let ok = 0; while ((await p.locator('ul.mono li').count()) < 3 && ok++ < 10) await run(1);
+ok = 0; while ((await p.locator('ul.mono li').count()) < 6 && ok++ < 10) await run(10);
+const items = await p.locator('ul.mono li').allInnerTexts(); console.log(items);
+const big = items.filter((x) => x.startsWith('n=10')).map((x) => Number(x.match(/T=([\d.]+)/)[1]));
+const mean = big.reduce((a, c) => a + c, 0) / big.length;
+await p.getByTestId('T-input').fill(mean.toFixed(3)); await p.getByTestId('dT-input').fill('0.01'); await p.getByTestId('submit-T').click(); console.log('T:', mean, await msg()); await shot(p, 'p-T');
+const L = Number((await p.locator('p', { hasText: 'Pendulum length' }).first().innerText()).match(/L = ([0-9.]+)/)[1]);
+const g = 4 * Math.PI ** 2 * L / mean ** 2; const dg = g * (0.001 / L + 2 * 0.01 / mean);
+await p.getByTestId('g-input').fill(g.toFixed(3)); await p.getByTestId('dg-input').fill(dg.toFixed(3)); await p.getByTestId('submit-g').click(); console.log(await msg());
+await p.waitForTimeout(500); await shot(p, 'p-done'); console.log((await p.getByTestId('mission-result').innerText()).split('\n').slice(0, 7).join(' | '));
+console.log(errs); await b.close();
